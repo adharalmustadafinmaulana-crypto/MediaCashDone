@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="soft_primary">#5C8374</color>
+    <color name="soft_primary_dark">#436357</color>
+    <color name="soft_accent">#9EC8B9</color>
+    <color name="bg_soft_cream">#F7F9F7</color>
+    <color name="card_white">#FFFFFF</color>
+    <color name="income_text">#2E7D32</color>
+    <color name="expense_text">#C62828</color>
+    <color name="text_primary">#2C3639</color>
+    <color name="text_secondary">#6B7A78</color>
+</resources>

@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:background="#F5F7F8">
+
+    <!-- Header Saldo / Info Instansi -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#2E5A44"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏛️ ATHTV MEDIA"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvPeriodeAktif"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Saldo Kas Aktif"
+                    android:textColor="#D8E2DC"
+                    android:textSize="12sp"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnAturAnggaran"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="⚙️ Atur Budget"
+                android:textSize="11sp"
+                android:backgroundTint="#3A6B52"
+                android:textColor="#FFFFFF"
+                android:paddingHorizontal="10dp"
+                android:layout_marginRight="6dp" />
+
+            <Button
+                android:id="@+id/btnBagikanHeader"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="📤 Bagikan"
+                android:textSize="11sp"
+                android:backgroundTint="#3A6B52"
+                android:textColor="#FFFFFF"
+                android:paddingHorizontal="10dp"
+                android:layout_marginRight="6dp" />
+
+            <Button
+                android:id="@+id/btnAiAssistant"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="🤖 Tanya AI"
+                android:textSize="11sp"
+                android:backgroundTint="#3A6B52"
+                android:textColor="#FFFFFF"
+                android:paddingHorizontal="10dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSaldoTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Rp 0"
+            android:textColor="#FFFFFF"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- KONTEN 1: HALAMAN RIWAYAT TRANSAKSI -->
+    <LinearLayout
+        android:id="@+id/layoutTransaksi"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Kartu Ringkasan Realtime Total Pemasukan & Pengeluaran -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="3dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📥 Total Pemasukan"
+                        android:textSize="12sp"
+                        android:textColor="#2E5A44"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="4dp" />
+
+                    <TextView
+                        android:id="@+id/tvTotalPemasukan"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Rp 0"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="#2E5A44" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="3dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📤 Total Pengeluaran"
+                        android:textSize="12sp"
+                        android:textColor="#C0392B"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="4dp" />
+
+                    <TextView
+                        android:id="@+id/tvTotalPengeluaran"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Rp 0"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="#C0392B" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+
+        <!-- Kolom Pencarian & Filter Cepat -->
+        <EditText
+            android:id="@+id/etCari"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:hint="🔍 Cari keterangan / kategori transaksi..."
+            android:textSize="13sp"
+            android:background="@android:drawable/editbox_background_normal"
+            android:paddingHorizontal="12dp"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btnFilterSemua"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_weight="1"
+                android:text="Semua"
+                android:textSize="11sp"
+                android:backgroundTint="#2E5A44"
+                android:textColor="#FFFFFF"
+                android:layout_marginRight="4dp"
+                android:padding="0dp" />
+
+            <Button
+                android:id="@+id/btnFilterPemasukan"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_weight="1"
+                android:text="Pemasukan"
+                android:textSize="11sp"
+                android:backgroundTint="#DDDDDD"
+                android:textColor="#333333"
+                android:layout_marginRight="4dp"
+                android:padding="0dp" />
+
+            <Button
+                android:id="@+id/btnFilterPengeluaran"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_weight="1"
+                android:text="Pengeluaran"
+                android:textSize="11sp"
+                android:backgroundTint="#DDDDDD"
+                android:textColor="#333333"
+                android:padding="0dp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Riwayat Transaksi"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#2E5A44"
+            android:layout_marginBottom="6dp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvTransaksi"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </LinearLayout>
+
+    <!-- KONTEN 2: HALAMAN CATAT TRANSAKSI BARU -->
+    <ScrollView
+        android:id="@+id/layoutCatat"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="4dp"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Form Catat Transaksi Baru"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#2E5A44"
+                        android:layout_marginBottom="12dp" />
+
+                    <RadioGroup
+                        android:id="@+id/rgJenis"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="12dp">
+
+                        <RadioButton
+                            android:id="@+id/rbPemasukan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text="Pemasukan"
+                            android:layout_marginRight="24dp" />
+
+                        <RadioButton
+                            android:id="@+id/rbPengeluaran"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Pengeluaran" />
+                    </RadioGroup>
+
+                    <EditText
+                        android:id="@+id/etTanggal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Tanggal (YYYY-MM-DD)"
+                        android:focusable="false"
+                        android:clickable="true"
+                        android:layout_marginBottom="12dp" />
+
+                    <Spinner
+                        android:id="@+id/spKategori"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginBottom="12dp" />
+
+                    <EditText
+                        android:id="@+id/etNominal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Nominal (Rp)"
+                        android:inputType="numberDecimal"
+                        android:layout_marginBottom="12dp" />
+
+                    <EditText
+                        android:id="@+id/etKeterangan"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Keterangan / Catatan"
+                        android:layout_marginBottom="16dp" />
+
+                    <Button
+                        android:id="@+id/btnKameraStruk"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="📷 Ambil Foto Struk (OCR)"
+                        android:backgroundTint="#557C55"
+                        android:textColor="#FFFFFF"
+                        android:layout_marginBottom="8dp" />
+
+                    <Button
+                        android:id="@+id/btnSimpan"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Simpan Transaksi"
+                        android:backgroundTint="#2E5A44"
+                        android:textColor="#FFFFFF" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- KONTEN 3: HALAMAN LAPORAN & CETAK PDF -->
+    <LinearLayout
+        android:id="@+id/layoutLaporan"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📄 Laporan Keuangan Bulanan"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#2E5A44"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cetak rekapitulasi transaksi instansi ke dalam dokumen PDF resmi atau bagikan laporan secara instan."
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:textAlignment="center"
+            android:layout_marginBottom="24dp" />
+
+        <Button
+            android:id="@+id/btnCetakPdf"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cetak &amp; Simpan PDF"
+            android:backgroundTint="#3A6B52"
+            android:textColor="#FFFFFF"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnBagikanLaporan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📤 Bagikan Ringkasan Laporan"
+            android:backgroundTint="#557C55"
+            android:textColor="#FFFFFF"
+            android:padding="12dp" />
+    </LinearLayout>
+
+    <!-- KONTEN 4: HALAMAN ASISTEN AI (OpenRouter) -->
+    <LinearLayout
+        android:id="@+id/layoutAi"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🤖 Asisten Keuangan AI (OpenRouter)"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#2E5A44"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Analisis laporan kas bulanan atau tanyakan tips keuangan instansi Anda menggunakan AI gratis."
+            android:textSize="13sp"
+            android:textColor="#666666"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnAnalisisAi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📊 Analisis Keuangan Bulan Ini dengan AI"
+            android:backgroundTint="#3A6B52"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="12dp" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="#FFFFFF"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:id="@+id/tvAiResponse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="💡 Hasil analisis dan saran AI akan muncul di sini..."
+                android:textColor="#2C3639"
+                android:textSize="14sp" />
+        </ScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etAiPrompt"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Tanyakan sesuatu ke AI..."
+                android:textSize="13sp"
+                android:layout_marginRight="8dp" />
+
+            <Button
+                android:id="@+id/btnKirimAi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kirim"
+                android:backgroundTint="#2E5A44"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Bottom Navigation Menu -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        app:menu="@menu/bottom_nav_menu" />
+
+</LinearLayout>
